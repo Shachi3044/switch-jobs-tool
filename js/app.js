@@ -372,7 +372,7 @@ function settingsView() {
       h('p', {}, '記録はこの端末のブラウザだけにあります。機種変更やブラウザのデータ削除で消えるため、ときどき書き出してください。'),
       h('p', { cls: 'sub' }, state.meta.lastExport ? `前回の書き出し：${new Date(state.meta.lastExport).toLocaleDateString('ja-JP')}` : 'まだ書き出していません'),
       btn('記録を書き出す', async () => {
-        if (!(await saveFile(S.exportText(state), `mensetsu-${new Date().toLocaleDateString('sv')}.json`))) return;
+        if (!(await saveFile(S.exportText(state), `talk-notes-${new Date().toLocaleDateString('sv')}.json`))) return;
         state.meta.lastExport = Date.now(); save(); render(); toast('書き出しました。ファイルが保存されたか確認してください');
       }, 'main'),
       field('書き出したファイルを読み込む', file)),
@@ -419,7 +419,7 @@ function render() {
 function broken(raw) {
   main.replaceChildren(h('h1', {}, '記録を読み込めませんでした'),
     h('p', {}, '保存された記録が壊れているか、新しい版の形式です。記録はそのまま残しています。'),
-    h('div', { cls: 'row' }, btn('保存データをそのまま書き出す', () => saveFile(raw, 'mensetsu-broken.json'), 'main'),
+    h('div', { cls: 'row' }, btn('保存データをそのまま書き出す', () => saveFile(raw, 'talk-notes-broken.json'), 'main'),
       btn('記録を消して始める', () => { if (confirm('保存されている記録を消しますか？元に戻せません。')) { localStorage.removeItem(S.DATA_KEY); location.reload(); } }, 'danger')));
 }
 

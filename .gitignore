@@ -1,1 +1,5 @@
 node_modules/
+
+# アプリから書き出した記録（個人情報を含むため公開しない）
+talk-notes-*.json
+mensetsu-*.json

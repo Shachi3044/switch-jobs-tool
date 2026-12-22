@@ -1,7 +1,7 @@
 {
-  "name": "面接手帳",
-  "short_name": "面接手帳",
-  "description": "面接の準備・練習・振り返り",
+  "name": "話す練習帳",
+  "short_name": "話す練習帳",
+  "description": "質問に答える練習と記録",
   "lang": "ja",
   "id": "./",
   "start_url": "./",
